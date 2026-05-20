@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyusha Cup 2026 — International CS2 Championship</title>
+  <meta name="description" content="Nyusha Cup 2026 — Professional Counter-Strike 2 tournament. $500,000 prize pool. Stockholm, August 2026." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <div class="logo-icon">⚡</div>
+      <span>Nyusha<span class="logo-text">&nbsp;Cup</span></span>
+    </div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#prize">Prizes</a></li>
+      <li><a href="#info">Info</a></li>
+      <li><a href="teams.html" class="nav-cta">Teams & Bracket</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════ -->
+  <section class="hero">
+    <div class="container" style="display:contents;">
+
+      <!-- Left: Content -->
+      <div class="hero-content" style="padding:0 24px;">
+        <div class="hero-badge fade-up fade-up-1">
+          <span class="dot"></span>
+          Registration Open &nbsp;·&nbsp; August 2026
+        </div>
+
+        <h1 class="hero-title fade-up fade-up-2">
+          <span class="line1">Nyusha</span><br>
+          <span class="line2">Cup 2026</span>
+        </h1>
+
+        <p class="hero-subtitle fade-up fade-up-3">
+          International Counter-Strike 2 Championship.<br>
+          Eight elite teams. One legendary trophy.
+        </p>
+
+        <div class="hero-buttons fade-up fade-up-4">
+          <a href="teams.html" class="btn btn-primary">
+            🏆 View Teams
+          </a>
+          <a href="#about" class="btn btn-outline">
+            Learn More
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Trophy Visual -->
+      <div class="hero-visual" style="padding:0 24px;">
+        <div class="trophy-wrapper fade-up fade-up-2">
+          <!-- Rotating rings -->
+          <div class="trophy-ring"></div>
+          <div class="trophy-ring trophy-ring-2"></div>
+          <!-- Orbit dots -->
+          <div class="orbit-dot"></div>
+          <div class="orbit-dot"></div>
+
+          <!-- Core -->
+          <div class="trophy-core">
+            <!-- Inline SVG trophy -->
+            <svg class="trophy-svg" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" fill="none">
+              <defs>
+                <linearGradient id="tg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="#00c8ff"/>
+                  <stop offset="50%"  stop-color="#1e56d0"/>
+                  <stop offset="100%" stop-color="#00c8ff"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="2" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <!-- Cup body -->
+              <path d="M30 10 Q28 35 35 50 Q42 62 50 65 Q58 62 65 50 Q72 35 70 10 Z"
+                    fill="url(#tg)" filter="url(#glow)" opacity="0.92"/>
+              <!-- Handles -->
+              <path d="M30 20 Q15 20 14 35 Q14 48 28 48" stroke="#00c8ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M70 20 Q85 20 86 35 Q86 48 72 48" stroke="#00c8ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <!-- Stem -->
+              <rect x="45" y="65" width="10" height="18" rx="3" fill="url(#tg)" opacity="0.85"/>
+              <!-- Base -->
+              <rect x="30" y="83" width="40" height="7" rx="3" fill="url(#tg)" opacity="0.9"/>
+              <!-- Base bottom -->
+              <rect x="25" y="90" width="50" height="5" rx="2.5" fill="#00c8ff" opacity="0.5"/>
+              <!-- Star highlight -->
+              <polygon points="50,22 52,28 58,28 53,32 55,38 50,34 45,38 47,32 42,28 48,28"
+                       fill="#fff" opacity="0.6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════ -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">About <span>Tournament</span></h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">What makes Nyusha Cup the premier CS2 event of the year</p>
+
+      <div class="about-card">
+        <p class="about-text">
+          <strong>Nyusha Cup 2026</strong> is a professional Counter-Strike 2 tournament featuring the
+          strongest teams from around the world competing for glory, prestige, and a massive prize pool.
+          Brought together in the heart of Stockholm, eight legendary organizations will clash in an
+          intense <strong>single-elimination bracket</strong> format — delivering world-class CS2 action
+          across three unforgettable days of competition.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PRIZE POOL
+  ═══════════════════════════════════════ -->
+  <section class="prize" id="prize">
+    <div class="container">
+      <h2 class="section-title">Prize <span>Pool</span></h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Compete for life-changing prize money</p>
+
+      <div class="prize-total">
+        <div class="prize-label">Total Prize Pool</div>
+        <div class="prize-amount">$500,000</div>
+      </div>
+
+      <div class="prize-cards">
+
+        <div class="prize-card silver">
+          <div class="prize-place">🥈 2nd Place</div>
+          <span class="prize-medal">🥈</span>
+          <div class="prize-money">$150,000</div>
+        </div>
+
+        <div class="prize-card gold">
+          <div class="prize-place">🏆 1st Place</div>
+          <span class="prize-medal" style="font-size:3rem;">🏆</span>
+          <div class="prize-money" style="font-size:2.2rem;">$250,000</div>
+        </div>
+
+        <div class="prize-card bronze">
+          <div class="prize-place">🥉 3rd Place</div>
+          <span class="prize-medal">🥉</span>
+          <div class="prize-money">$100,000</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       EVENT INFO
+  ═══════════════════════════════════════ -->
+  <section class="info" id="info">
+    <div class="container">
+      <h2 class="section-title">Event <span>Info</span></h2>
+      <div class="divider"></div>
+      <br>
+      <div class="info-grid">
+
+        <div class="info-card">
+          <div class="info-icon">📅</div>
+          <div>
+            <div class="info-label">Date</div>
+            <div class="info-value">August 2026</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div>
+            <div class="info-label">Location</div>
+            <div class="info-value">Stockholm, Sweden</div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">🎮</div>
+          <div>
+            <div class="info-label">Teams</div>
+            <div class="info-value">8 Elite Teams</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CTA BAND
+  ═══════════════════════════════════════ -->
+  <section style="padding: 60px 0; background: linear-gradient(135deg, rgba(10,22,40,0.9), rgba(6,16,36,0.95)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container" style="text-align:center;">
+      <h2 class="section-title" style="margin-bottom:0.8rem;">Ready to Watch?</h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">See all participating teams and the full tournament bracket</p>
+      <a href="teams.html" class="btn btn-primary" style="font-size:0.85rem; padding:16px 48px;">
+        🏆 &nbsp; View Teams &amp; Bracket
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">Nyusha <span>Cup</span> 2026</div>
+          <p class="footer-copy" style="margin-top:0.4rem;">International Counter-Strike 2 Championship</p>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
+          <a href="#" class="social-btn" title="Twitch">📺</a>
+          <a href="#" class="social-btn" title="Discord">💬</a>
+          <a href="#" class="social-btn" title="YouTube">▶</a>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem; padding-top:1.5rem; border-top: 1px solid var(--border); text-align:center;">
+        <p class="footer-copy">© 2026 Nyusha Cup — All rights reserved. Counter-Strike 2 is a registered trademark of Valve Corporation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

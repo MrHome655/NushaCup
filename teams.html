@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teams & Bracket — Nyusha Cup 2026</title>
+  <meta name="description" content="All 8 participating teams and the tournament bracket for Nyusha Cup 2026." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ─── Page-specific tweaks ─── */
+
+    /* Seed numbers in bracket */
+    .seed { font-family: var(--font-fine); }
+
+    /* Bracket round spacing */
+    .bracket-round-qf  { justify-content: space-between; }
+    .bracket-round-sf  { justify-content: space-around; }
+    .bracket-round-fin { justify-content: center; }
+
+    /* Match width */
+    .match { min-width: 170px; }
+
+    /* Connectors SVG */
+    .bracket-svg {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    /* Trophy accent on winner */
+    .match-winner .match-team:first-child {
+      background: rgba(0,200,255,0.06);
+      color: var(--neon);
+    }
+
+    /* Team card accent colors via CSS var */
+    .tc-navi   { --team-color: #f7c948; }
+    .tc-faze   { --team-color: #ff4655; }
+    .tc-g2     { --team-color: #9400d3; }
+    .tc-spirit { --team-color: #1e90ff; }
+    .tc-vita   { --team-color: #f0c629; }
+    .tc-mouz   { --team-color: #ff6b35; }
+    .tc-ast    { --team-color: #e11931; }
+    .tc-vp     { --team-color: #f0b429; }
+
+    /* Legend */
+    .bracket-legend {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-fine);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    /* Bracket layout via grid */
+    .bracket-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      overflow-x: auto;
+      margin-top: 2.5rem;
+    }
+
+    .bracket-table {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr 40px 1fr;
+      align-items: center;
+      gap: 0;
+      min-width: 780px;
+    }
+
+    .round-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .round-header {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--neon);
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+
+    /* SVG connector column */
+    .connector-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      align-self: stretch;
+      padding-top: 3rem; /* offset for header */
+    }
+
+    .connector-col svg {
+      width: 40px;
+    }
+
+    /* Final match centered */
+    .final-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    .trophy-badge {
+      text-align: center;
+      margin-bottom: 0.6rem;
+      font-size: 1.8rem;
+      filter: drop-shadow(0 0 10px rgba(255,215,0,0.6));
+    }
+
+    /* ─── Stat strip under teams ─── */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 3rem;
+    }
+
+    .stat-item {
+      background: var(--bg-card);
+      padding: 1.4rem 1rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--neon);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-label {
+      font-family: var(--font-fine);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <div class="logo-icon">⚡</div>
+      <span>Nyusha<span class="logo-text">&nbsp;Cup</span></span>
+    </div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#prize">Prizes</a></li>
+      <li><a href="teams.html" class="active">Teams</a></li>
+      <li><a href="#bracket" class="nav-cta">Bracket</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       PAGE HERO
+  ═══════════════════════════════════════ -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge fade-up fade-up-1" style="display:inline-flex; margin-bottom:1.2rem;">
+        <span class="dot"></span>
+        8 Teams Confirmed
+      </div>
+      <h1 class="page-hero-title fade-up fade-up-2">
+        Participating <span>Teams</span>
+      </h1>
+      <p class="page-hero-sub fade-up fade-up-3">The world's elite CS2 organizations compete for the cup</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       TEAMS
+  ═══════════════════════════════════════ -->
+  <section class="teams-section">
+    <div class="container">
+
+      <!-- Stats strip -->
+      <div class="stats-strip">
+        <div class="stat-item">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Teams</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">$500K</div>
+          <div class="stat-label">Prize Pool</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">3</div>
+          <div class="stat-label">Days</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">7</div>
+          <div class="stat-label">Matches</div>
+        </div>
+      </div>
+
+      <!-- Team cards grid -->
+      <div class="teams-grid" style="margin-top:3rem;">
+
+        <!-- NAVI -->
+        <div class="team-card tc-navi fade-up">
+          <div class="team-logo">N</div>
+          <div class="team-name">NAVI</div>
+          <div class="team-region">🇺🇦 CIS</div>
+          <p class="team-desc">Natus Vincere — one of the most decorated organizations in CS history. Masters of clutch and tactical depth.</p>
+        </div>
+
+        <!-- FaZe Clan -->
+        <div class="team-card tc-faze fade-up">
+          <div class="team-logo">F</div>
+          <div class="team-name">FaZe Clan</div>
+          <div class="team-region">🌍 International</div>
+          <p class="team-desc">The global superteam. FaZe brings raw firepower and big-stage experience from across the world.</p>
+        </div>
+
+        <!-- G2 Esports -->
+        <div class="team-card tc-g2 fade-up">
+          <div class="team-logo">G2</div>
+          <div class="team-name">G2 Esports</div>
+          <div class="team-region">🇪🇺 Europe</div>
+          <p class="team-desc">France's finest. G2 combines elite individual skill with flamboyant, aggressive playstyle.</p>
+        </div>
+
+        <!-- Team Spirit -->
+        <div class="team-card tc-spirit fade-up">
+          <div class="team-logo">S</div>
+          <div class="team-name">Team Spirit</div>
+          <div class="team-region">🇷🇺 CIS</div>
+          <p class="team-desc">Reigning world champions. Team Spirit are known for their flawless team coordination and late-round reads.</p>
+        </div>
+
+        <!-- Vitality -->
+        <div class="team-card tc-vita fade-up">
+          <div class="team-logo">V</div>
+          <div class="team-name">Vitality</div>
+          <div class="team-region">🇫🇷 France</div>
+          <p class="team-desc">Home of ZywOo — the most talented individual player in the modern era. Vitality play to win every trophy.</p>
+        </div>
+
+        <!-- MOUZ -->
+        <div class="team-card tc-mouz fade-up">
+          <div class="team-logo">M</div>
+          <div class="team-name">MOUZ</div>
+          <div class="team-region">🇩🇪 Germany</div>
+          <p class="team-desc">Young, hungry and dangerous. MOUZ have rapidly risen through the ranks to challenge the very best.</p>
+        </div>
+
+        <!-- Astralis -->
+        <div class="team-card tc-ast fade-up">
+          <div class="team-logo">A</div>
+          <div class="team-name">Astralis</div>
+          <div class="team-region">🇩🇰 Denmark</div>
+          <p class="team-desc">The dynasty that defined an era. Astralis bring legendary strategic pedigree and ice-cold composure.</p>
+        </div>
+
+        <!-- Virtus.pro -->
+        <div class="team-card tc-vp fade-up">
+          <div class="team-logo">VP</div>
+          <div class="team-name">Virtus.pro</div>
+          <div class="team-region">🇵🇱 Poland</div>
+          <p class="team-desc">One of the oldest and most beloved CS orgs. The Golden Five legacy lives on through VP's modern roster.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       BRACKET
+  ═══════════════════════════════════════ -->
+  <section class="bracket-section" id="bracket">
+    <div class="container">
+      <h2 class="section-title">Tournament <span>Bracket</span></h2>
+      <div class="divider"></div>
+      <p class="section-subtitle">Single Elimination — 8 Teams</p>
+
+      <div class="bracket-container">
+        <div class="bracket-table">
+
+          <!-- ── Quarter-Finals ── -->
+          <div class="round-col bracket-round-qf">
+            <div class="round-header">⚔ Quarter-Finals</div>
+
+            <div class="match">
+              <div class="match-team">
+                <span class="seed">1</span> NAVI
+              </div>
+              <div class="match-team">
+                <span class="seed">8</span> MOUZ
+              </div>
+            </div>
+
+            <div class="match">
+              <div class="match-team">
+                <span class="seed">2</span> FaZe Clan
+              </div>
+              <div class="match-team">
+                <span class="seed">7</span> Astralis
+              </div>
+            </div>
+
+            <div class="match">
+              <div class="match-team">
+                <span class="seed">3</span> G2 Esports
+              </div>
+              <div class="match-team">
+                <span class="seed">6</span> Virtus.pro
+              </div>
+            </div>
+
+            <div class="match">
+              <div class="match-team">
+                <span class="seed">4</span> Team Spirit
+              </div>
+              <div class="match-team">
+                <span class="seed">5</span> Vitality
+              </div>
+            </div>
+          </div>
+
+          <!-- Connector QF → SF -->
+          <div class="connector-col">
+            <!-- 4 pairs collapsing to 2 -->
+            <svg viewBox="0 0 40 340" xmlns="http://www.w3.org/2000/svg" style="height:340px;">
+              <!-- Top pair: matches 1+2 → sf1 -->
+              <line x1="0"  y1="42"  x2="20" y2="42"  stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <line x1="0"  y1="130" x2="20" y2="130" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <line x1="20" y1="42"  x2="20" y2="130" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <line x1="20" y1="86"  x2="40" y2="86"  stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <!-- Bottom pair: matches 3+4 → sf2 -->
+              <line x1="0"  y1="210" x2="20" y2="210" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <line x1="0"  y1="298" x2="20" y2="298" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <line x1="20" y1="210" x2="20" y2="298" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <line x1="20" y1="254" x2="40" y2="254" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <!-- Dot accents -->
+              <circle cx="40" cy="86"  r="3" fill="#00c8ff" opacity="0.7"/>
+              <circle cx="40" cy="254" r="3" fill="#00c8ff" opacity="0.7"/>
+            </svg>
+          </div>
+
+          <!-- ── Semi-Finals ── -->
+          <div class="round-col bracket-round-sf" style="justify-content:space-around; padding-top:3.2rem;">
+            <div class="round-header">🔥 Semi-Finals</div>
+
+            <div class="match">
+              <div class="match-team">
+                <span class="seed" style="color:var(--text-dim);">W</span>
+                Winner Match 1
+              </div>
+              <div class="match-team">
+                <span class="seed" style="color:var(--text-dim);">W</span>
+                Winner Match 2
+              </div>
+            </div>
+
+            <div class="match">
+              <div class="match-team">
+                <span class="seed" style="color:var(--text-dim);">W</span>
+                Winner Match 3
+              </div>
+              <div class="match-team">
+                <span class="seed" style="color:var(--text-dim);">W</span>
+                Winner Match 4
+              </div>
+            </div>
+          </div>
+
+          <!-- Connector SF → Final -->
+          <div class="connector-col">
+            <svg viewBox="0 0 40 340" xmlns="http://www.w3.org/2000/svg" style="height:340px;">
+              <!-- sf1 → final -->
+              <line x1="0"  y1="86"  x2="20" y2="86"  stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <line x1="0"  y1="254" x2="20" y2="254" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <line x1="20" y1="86"  x2="20" y2="254" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
+              <line x1="20" y1="170" x2="40" y2="170" stroke="rgba(255,215,0,0.5)" stroke-width="1.5"/>
+              <circle cx="40" cy="170" r="4" fill="#ffd700" opacity="0.8"/>
+            </svg>
+          </div>
+
+          <!-- ── Grand Final ── -->
+          <div class="round-col final-col" style="padding-top:3.2rem;">
+            <div class="round-header">🏆 Grand Final</div>
+            <div class="trophy-badge">🏆</div>
+
+            <div class="match match-tbd" style="border-color: rgba(255,215,0,0.25); box-shadow: 0 0 20px rgba(255,215,0,0.08);">
+              <div class="match-team" style="color:var(--text-dim);">
+                <span class="seed" style="color:var(--text-dim);">?</span>
+                TBD
+              </div>
+              <div class="match-team" style="color:var(--text-dim);">
+                <span class="seed" style="color:var(--text-dim);">?</span>
+                TBD
+              </div>
+            </div>
+
+            <div style="text-align:center; margin-top:0.8rem;">
+              <div style="font-family:var(--font-fine); font-size:0.7rem; color:var(--text-dim); letter-spacing:0.1em; text-transform:uppercase;">August 2026 · Stockholm</div>
+            </div>
+          </div>
+
+        </div><!-- /bracket-table -->
+
+        <!-- Legend -->
+        <div class="bracket-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:rgba(0,200,255,0.5);"></div>
+            QF Connector
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:rgba(0,200,255,0.5);"></div>
+            SF Connector
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:rgba(255,215,0,0.7);"></div>
+            Grand Final Path
+          </div>
+        </div>
+
+      </div><!-- /bracket-container -->
+
+    </div><!-- /container -->
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">Nyusha <span>Cup</span> 2026</div>
+          <p class="footer-copy" style="margin-top:0.4rem;">International Counter-Strike 2 Championship</p>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Twitter/X">𝕏</a>
+          <a href="#" class="social-btn" title="Twitch">📺</a>
+          <a href="#" class="social-btn" title="Discord">💬</a>
+          <a href="#" class="social-btn" title="YouTube">▶</a>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem; padding-top:1.5rem; border-top: 1px solid var(--border); text-align:center;">
+        <p class="footer-copy">© 2026 Nyusha Cup — All rights reserved. Counter-Strike 2 is a registered trademark of Valve Corporation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
